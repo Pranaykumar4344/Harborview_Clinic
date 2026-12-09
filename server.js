@@ -11,6 +11,23 @@ const publicDir = path.join(__dirname, "public");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+const session = require("express-session");
+
+app.set("trust proxy", 1);
+
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || "change-me-in-env",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: Boolean(process.env.VERCEL),
+    },
+  })
+);
+
 app.use(express.static(publicDir));
 
 app.use("/api", async (_req, _res, next) => {
