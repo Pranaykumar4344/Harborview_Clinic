@@ -8,7 +8,15 @@ const session = require("express-session");
 const MongoStore = require("connect-mongo");
 const connectDB = require("./config/db");
 const seed = require("./config/seed");
-
+app.get("/debug-env", (_req, res) => {
+  res.json({
+    onVercel: Boolean(process.env.VERCEL),
+    environment: process.env.VERCEL_ENV,
+    hasSessionSecret: Boolean(process.env.SESSION_SECRET),
+    hasMongoUri: Boolean(process.env.MONGODB_URI || process.env.MONGO_URI),
+    matchingNames: Object.keys(process.env).filter((k) => /SESSION|MONGO|ADMIN/i.test(k)),
+  });
+});
 const app = express();
 const publicDir = path.join(__dirname, "public");
 
