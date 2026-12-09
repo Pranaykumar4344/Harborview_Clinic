@@ -15,9 +15,34 @@ const publicDir = path.join(__dirname, "public");
 const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
 const sessionSecret = process.env.SESSION_SECRET;
 
+// Collect config problems so they show up as a readable error, not a crash
+const configErrors = [];
 if (process.env.VERCEL && !sessionSecret) {
-  throw new Error("SESSION_SECRET is not set in Vercel environment variables");
+  configErrors.push("SESSION_SECRET is not set in Vercel environment variables");
 }
+if (!mongoUri) {
+  configErrors.push("MONGODB_URI (or MONGO_URI) is not set in Vercel environment variables");
+}
+
+let sessionStore;
+if (mongoUri) {
+  try {
+    sessionStore = MongoStore.create({
+      mongoUrl: mongoUri.trim().replace(/^["']|["']$/g, ""),
+      ttl: 14 * 24 * 60 * 60,
+    });
+  } catch (err) {
+    configErrors.push("Bad MongoDB connection string: " + err.message);
+  }
+}
+
+app.use((req, res, next) => {
+  if (configErrors.length) {
+    console.error("CONFIG ERROR:", configErrors);
+    return res.status(500).json({ error: "Server configuration error", details: configErrors });
+  }
+  next();
+});
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -30,12 +55,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     // Sessions stored in Atlas so login works across serverless instances
-    store: mongoUri
-      ? MongoStore.create({
-          mongoUrl: mongoUri,
-          ttl: 14 * 24 * 60 * 60, // 14 days
-        })
-      : undefined,
+    store: sessionStore,
     cookie: {
       httpOnly: true,
       sameSite: "lax",
