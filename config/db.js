@@ -8,7 +8,9 @@ if (!cached) {
 async function connectDB() {
   if (cached.conn) return cached.conn;
 
-  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
+  const uri = (process.env.MONGODB_URI || process.env.MONGO_URI || "")
+  .trim()
+  .replace(/^["']|["']$/g, "");
   if (!uri) throw new Error("Missing MongoDB connection string");
 
   if (!cached.promise) {
