@@ -4,35 +4,61 @@ if (!process.env.VERCEL) {
 
 const path = require("path");
 const express = require("express");
+const session = require("express-session");
+const MongoStore = require("connect-mongo");
 const connectDB = require("./config/db");
+const seed = require("./config/seed");
 
 const app = express();
 const publicDir = path.join(__dirname, "public");
 
+const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
+const sessionSecret = process.env.SESSION_SECRET;
+
+if (process.env.VERCEL && !sessionSecret) {
+  throw new Error("SESSION_SECRET is not set in Vercel environment variables");
+}
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-const session = require("express-session");
 
 app.set("trust proxy", 1);
 
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "change-me-in-env",
+    secret: sessionSecret || "local-dev-secret",
     resave: false,
     saveUninitialized: false,
+    // Sessions stored in Atlas so login works across serverless instances
+    store: mongoUri
+      ? MongoStore.create({
+          mongoUrl: mongoUri,
+          ttl: 14 * 24 * 60 * 60, // 14 days
+        })
+      : undefined,
     cookie: {
       httpOnly: true,
       sameSite: "lax",
       secure: Boolean(process.env.VERCEL),
+      maxAge: 14 * 24 * 60 * 60 * 1000,
     },
   })
 );
 
 app.use(express.static(publicDir));
 
+// Connect to DB and seed admin/doctors once per instance
+let seedPromise = null;
 app.use("/api", async (_req, _res, next) => {
   try {
     await connectDB();
+    if (!seedPromise) {
+      seedPromise = seed().catch((err) => {
+        seedPromise = null; // retry on next request if it failed
+        throw err;
+      });
+    }
+    await seedPromise;
     next();
   } catch (err) {
     next(err);
@@ -70,9 +96,11 @@ app.use((err, _req, res, _next) => {
   });
 });
 
+// Local development only (Vercel uses the exported app)
 if (!process.env.VERCEL) {
   const port = process.env.PORT || 3000;
   connectDB()
+    .then(() => seed())
     .then(() => {
       app.listen(port, () => {
         console.log(`Server running on http://localhost:${port}`);
