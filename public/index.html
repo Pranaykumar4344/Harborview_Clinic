@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harborview Clinic — Healthcare Appointment System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header><nav class="wrap" id="nav"></nav></header>
+
+<div class="herowrap">
+  <div class="wrap hero">
+    <div class="rise">
+      <div class="eyebrow">Private care, made easy to schedule</div>
+      <h1>Book time with your doctor, without the phone tag.</h1>
+      <p>See real-time openings across our care team, choose a slot that fits your day, and manage every visit from one place.</p>
+      <div class="cta">
+        <button class="btn btn-primary" onclick="document.getElementById('doctors').scrollIntoView({behavior:'smooth'})">Find a doctor</button>
+        <button class="btn btn-ghost" id="heroSecond" onclick="heroAction()">Create patient account</button>
+      </div>
+    </div>
+    <div class="schedule-art rise" style="animation-delay:.15s">
+      <div class="day"><span>Today</span><span>Downtown clinic</span></div>
+      <div class="slotrow"><time>9:00</time><div class="bar busy" data-label="Dr. Alvarez"></div></div>
+      <div class="slotrow"><time>9:30</time><div class="bar open"></div></div>
+      <div class="slotrow"><time>10:00</time><div class="bar busy" data-label="Dr. Chen"></div></div>
+      <div class="slotrow"><time>10:30</time><div class="bar busy" data-label="Dr. Okafor"></div></div>
+      <div class="slotrow"><time>11:00</time><div class="bar open"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="trustbar">
+  <div class="wrap">
+    <div class="trustitem"><b>24</b><span>Specialists on staff</span></div>
+    <div class="trustitem"><b>Same-day</b><span>Slots most weekdays</span></div>
+    <div class="trustitem"><b>6 min</b><span>Average check-in time</span></div>
+    <div class="trustitem"><b>4.9/5</b><span>Patient satisfaction</span></div>
+  </div>
+</div>
+
+<section id="doctors" class="wrap">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Care team</div>
+      <h2>Choose who you'd like to see</h2>
+      <p>Log in as a patient to book. Taken times are greyed out when you pick a slot.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="doctor-grid" id="doctorGrid"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Harborview Clinic</span>
+    <span>Data is stored securely in MongoDB Atlas</span>
+    <span>For demonstration purposes only.</span>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

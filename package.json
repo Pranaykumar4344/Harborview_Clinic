@@ -1,0 +1,17 @@
+{
+  "name": "harborview-clinic",
+  "version": "2.0.0",
+  "description": "Harborview Clinic - healthcare appointment system (Express, MongoDB Atlas)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "express-session": "^1.18.0",
+    "mongoose": "^8.5.0"
+  }
+}

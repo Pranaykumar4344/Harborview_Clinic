@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign up — Harborview Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header><nav class="wrap" id="nav"></nav></header>
+
+<main class="sheet cardpage">
+  <h3>Create patient account</h3>
+  <div class="sub">Sign up to book and manage your visits.</div>
+  <div class="msg" id="msg"></div>
+  <form onsubmit="submitSignup(event)">
+    <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" required></div>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="password">Password (min 6 characters)</label><input id="password" type="password" autocomplete="new-password" minlength="6" required></div>
+    <button class="btn btn-solid-dark" style="width:100%" type="submit">Create account</button>
+  </form>
+  <div class="hint">Already registered? <a href="login.html" id="loginLink"><b>Log in</b></a></div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/signup.js"></script>
+</body>
+</html>

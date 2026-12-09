@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin dashboard — Harborview Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header><nav class="wrap" id="nav"></nav></header>
+
+<main class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Admin module</div><h2>Clinic dashboard</h2><p>Manage doctors and every patient appointment.</p></div></div>
+  <div class="astats" id="aStats"></div>
+
+  <section>
+    <div class="section-head"><div><h2>Manage doctors</h2><p>Add or remove doctors from the booking list.</p></div></div>
+    <div class="addform">
+      <div class="field"><label for="dName">Name</label><input id="dName" placeholder="Dr. Jane Doe"></div>
+      <div class="field"><label for="dSpec">Specialty</label><input id="dSpec" placeholder="Neurology"></div>
+      <div class="field"><label for="dYears">Years</label><input id="dYears" type="number" min="0" value="5"></div>
+      <div class="field"><label for="dFrom">From (hour)</label><input id="dFrom" type="number" min="0" max="23" value="9"></div>
+      <div class="field"><label for="dTo">To (hour)</label><input id="dTo" type="number" min="1" max="24" value="17"></div>
+      <button class="btn btn-solid-dark" onclick="addDoctor()">Add</button>
+    </div>
+    <div class="applist" id="adminDocs"></div>
+  </section>
+
+  <section>
+    <div class="section-head"><div><h2>All appointments</h2><p>After a visit, mark it completed if the patient came, or expired if they did not.</p></div></div>
+    <div class="applist" id="adminAppts"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Harborview Clinic</span>
+    <span>Data is stored securely in MongoDB Atlas</span>
+    <span>For demonstration purposes only.</span>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

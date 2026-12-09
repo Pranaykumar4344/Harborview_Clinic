@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log in — Harborview Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header><nav class="wrap" id="nav"></nav></header>
+
+<main class="sheet cardpage">
+  <h3>Log in</h3>
+  <div class="sub">Patients and clinic staff log in here.</div>
+  <div class="msg" id="msg"></div>
+  <form onsubmit="submitLogin(event)">
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-solid-dark" style="width:100%" type="submit">Log in</button>
+  </form>
+  <div class="hint">New patient? <a href="signup.html" id="signupLink"><b>Create an account</b></a></div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
